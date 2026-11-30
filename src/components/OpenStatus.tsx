@@ -1,16 +1,16 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { CLOSED_DAY, HOURS } from "@/data/contact";
+import { CLOSED_DAY, hoursFor } from "@/data/contact";
 
 // Live "open now" badge for the hero. The page itself is cached for up to an
 // hour, so the open/closed call is made in the visitor's browser against the
 // restaurant's own clock (Eastern), and re-checked every half minute.
 
 const TZ = "America/New_York";
-const { opens, closes } = HOURS[0];
 
-type State = "open" | "before" | "after" | "afterBeforeClosed" | "closedToday";
+// What the badge says. Computed on the client from the restaurant's clock.
+type State = { lead: string; detail: string; live: boolean };
 
 function minutes(hhmm: string): number {
   const [h, m] = hhmm.split(":").map(Number);
@@ -39,12 +39,32 @@ function nowInEastern(): { day: string; t: number } {
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const nextDay = (day: string) => DAYS[(DAYS.indexOf(day) + 1) % 7];
 
-function getState(): State {
+// The next day after `day` that Limra opens, and its opening time.
+function nextOpening(day: string): { day: string; opens: string } {
+  let d = nextDay(day);
+  while (!hoursFor(d)) d = nextDay(d);
+  return { day: d, opens: hoursFor(d)!.opens };
+}
+
+function compute(): string {
   const { day, t } = nowInEastern();
-  if (day === CLOSED_DAY) return "closedToday";
-  if (t < minutes(opens)) return "before";
-  if (t < minutes(closes)) return "open";
-  return nextDay(day) === CLOSED_DAY ? "afterBeforeClosed" : "after";
+  const today = hoursFor(day);
+  const state = ((): State => {
+    if (today && t < minutes(today.opens)) {
+      return { lead: "Opens today", detail: `at ${label(today.opens)}`, live: false };
+    }
+    if (today && t < minutes(today.closes)) {
+      return { lead: "Open now", detail: `until ${label(today.closes)}`, live: true };
+    }
+    const next = nextOpening(day);
+    const when =
+      next.day === nextDay(day)
+        ? `opens ${label(next.opens)} tomorrow`
+        : `opens ${next.day} at ${label(next.opens)}`;
+    return { lead: today ? "Closed now" : `Closed ${CLOSED_DAY}s`, detail: when, live: false };
+  })();
+  // useSyncExternalStore needs a stable snapshot, so return a string.
+  return JSON.stringify(state);
 }
 
 function subscribe(onChange: () => void) {
@@ -56,28 +76,12 @@ function subscribe(onChange: () => void) {
   };
 }
 
-const reopenDay = nextDay(CLOSED_DAY);
-
-const COPY: Record<State, { lead: string; detail: string }> = {
-  open: { lead: "Open now", detail: `until ${label(closes)}` },
-  before: { lead: "Opens today", detail: `at ${label(opens)}` },
-  after: { lead: "Closed now", detail: `opens ${label(opens)} tomorrow` },
-  afterBeforeClosed: {
-    lead: "Closed now",
-    detail: `opens ${reopenDay} at ${label(opens)}`,
-  },
-  closedToday: {
-    lead: `Closed ${CLOSED_DAY}s`,
-    detail: `opens ${reopenDay} at ${label(opens)}`,
-  },
-};
-
 export default function OpenStatus({ className = "" }: { className?: string }) {
   // null on the server and during hydration: render the static hours line,
   // which is also what visitors without JavaScript see.
-  const state = useSyncExternalStore<State | null>(subscribe, getState, () => null);
-  const copy = state ? COPY[state] : null;
-  const live = state === "open";
+  const snapshot = useSyncExternalStore<string | null>(subscribe, compute, () => null);
+  const copy: State | null = snapshot ? JSON.parse(snapshot) : null;
+  const live = copy?.live ?? false;
 
   return (
     <p
@@ -90,7 +94,7 @@ export default function OpenStatus({ className = "" }: { className?: string }) {
         )}
         <span
           className={`relative inline-flex h-2 w-2 rounded-full ${
-            state === null || live ? "bg-olive-soft" : "bg-terracotta"
+            copy === null || live ? "bg-olive-soft" : "bg-terracotta"
           }`}
         />
       </span>
@@ -102,7 +106,7 @@ export default function OpenStatus({ className = "" }: { className?: string }) {
       ) : (
         <span>
           Now open
-          <span className="text-olive/60"> · {label(opens)} – {label(closes)} · Closed Tue</span>
+          <span className="text-olive/60"> · 11 am – 9 pm · Sun from 10 am · Closed Tue</span>
         </span>
       )}
     </p>

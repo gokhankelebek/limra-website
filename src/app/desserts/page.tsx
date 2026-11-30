@@ -21,7 +21,7 @@ export const metadata: Metadata = {
       "Desserts, Baklava & Pastries in Holly Springs, NC · Limra",
   },
   description:
-    "Fresh baklava, kadayıf, Turkish and classic desserts from Chef Elif's pastry case, made every day in Holly Springs, NC. Pair them with an espresso or latte, dine in or take a box home.",
+    "Fresh baklava, kadayıf, Turkish and classic desserts from Chef Elif's pastry case, made every day in Holly Springs, NC. Pair them with Turkish coffee or an espresso, dine in or take a box home.",
   alternates: { canonical: "/desserts" },
   openGraph: {
     title: "Desserts & Baklava · Limra · Holly Springs, NC",
@@ -287,8 +287,8 @@ export default function DessertsPage() {
               </h2>
               <p className="mx-auto mt-5 max-w-2xl font-body text-lg font-light leading-relaxed text-cream/70">
                 At a Turkish table, dessert comes with something hot to
-                drink. Sit down with a slice and an espresso, or take a box
-                of baklava and a latte to go.
+                drink, and now that includes Turkish coffee. Sit down with a
+                slice and a cup, or take a box of baklava and a latte to go.
               </p>
             </Reveal>
             <div className="mt-14 grid gap-12 sm:grid-cols-2">

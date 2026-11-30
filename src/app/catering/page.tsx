@@ -46,7 +46,7 @@ const CATERING_SCHEMA = {
       "@type": "Service",
       serviceType: "Halal Mediterranean catering",
       description:
-        "Halal catering for 10 to 200+ guests. Pickup, delivery, and full buffet setup for events of 60 or more.",
+        "Halal catering for 10 to 200+ guests. Pickup, delivery, and full buffet setup for events of 50 or more.",
     },
   },
 };
