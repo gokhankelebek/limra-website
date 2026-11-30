@@ -59,22 +59,22 @@ function whenNote(daysAway: number): string {
 }
 
 // Things the team should catch before quoting: short notice (custom and
-// setup orders need 48 hours) and a buffet setup below its 60-guest minimum.
+// setup orders need 48 hours) and a buffet setup below its 50-guest minimum.
 function flags(q: Inquiry, daysAway: number | null): string[] {
   const out: string[] = [];
   if (daysAway !== null && daysAway >= 0 && daysAway <= 2) {
     out.push("Short notice: the event is within 48 hours.");
   }
   const guests = parseInt(q.guests.replace(/[^\d]/g, ""), 10);
-  if (/buffet/i.test(q.serviceType) && guests > 0 && guests < 60) {
-    out.push(`Buffet setup is for 60+ guests; this request is for ${guests}.`);
+  if (/buffet/i.test(q.serviceType) && guests > 0 && guests < 50) {
+    out.push(`Buffet setup is for 50+ guests; this request is for ${guests}.`);
   }
   return out;
 }
 
 const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
-// "Delivery + buffet setup (60+ guests)" → "Delivery + buffet setup"
+// "Delivery + buffet setup (50+ guests)" → "Delivery + buffet setup"
 const shortService = (s: string) => s.replace(/\s*\(.*\)$/, "");
 
 export function inquirySubject(q: Inquiry): string {

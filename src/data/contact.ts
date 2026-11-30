@@ -16,30 +16,37 @@ export const CONTACT = {
   emailHref: "mailto:info@limramedi.com",
 } as const;
 
-// Hours: 11 am – 9 pm, every day except Tuesday (closed).
+// Hours: Sunday 10 am – 9 pm; Monday and Wednesday – Saturday 11 am – 9 pm;
+// closed Tuesday. Each row's schemaDays drive the open/closed badge and the
+// Google schema, so a change here reaches every surface.
 export const CLOSED_DAY = "Tuesday";
 export const HOURS = [
   {
-    days: "Wednesday – Monday",
+    days: "Monday, Wednesday – Saturday",
     time: "11 am – 9 pm",
-    schemaDays: [
-      "Monday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday",
-    ],
+    schemaDays: ["Monday", "Wednesday", "Thursday", "Friday", "Saturday"],
     opens: "11:00",
+    closes: "21:00",
+  },
+  {
+    days: "Sunday",
+    time: "10 am – 9 pm",
+    schemaDays: ["Sunday"],
+    opens: "10:00",
     closes: "21:00",
   },
 ] as const;
 
+/** The hours row for a weekday ("Sunday"), or undefined on the closed day. */
+export function hoursFor(day: string) {
+  return HOURS.find((h) => (h.schemaDays as readonly string[]).includes(day));
+}
+
+const HOURS_LINE = "11 am – 9 pm · Sundays from 10 am · Closed Tuesdays";
+
 // Footer hours line, before and after opening day.
 export function getHoursSummary(open: boolean = isOpen()): string {
-  return open
-    ? "11 am – 9 pm · Closed Tuesdays"
-    : `From ${OPENING_LABEL} · 11 am – 9 pm · Closed Tuesdays`;
+  return open ? HOURS_LINE : `From ${OPENING_LABEL} · ${HOURS_LINE}`;
 }
 
 // Online ordering (pickup and delivery) runs on Toast. Every "Order online"

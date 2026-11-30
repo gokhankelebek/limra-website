@@ -138,18 +138,18 @@ export const BUFFET_PHOTOS = [
 export const CATERING_SERVICE_MODES = [
   { label: "Pickup", note: "Ready at the counter." },
   { label: "Delivery", note: "Brought to your door." },
-  { label: "Full Buffet Setup", note: "Delivered and set, 60+ guests." },
+  { label: "Full Buffet Setup", note: "Delivered and set, 50+ guests." },
 ] as const;
 
 /** The two service tiers, kept deliberately clear for the guest. */
 export const CATERING_TIERS = [
   {
-    range: "10 – 59 guests",
+    range: "10 – 49 guests",
     title: "Order & pick up",
     body: "Catering trays and proteins by the pound. Pickup, or standard delivery where available.",
   },
   {
-    range: "60 – 200+ guests",
+    range: "50 – 200+ guests",
     title: "Delivery & full buffet setup",
     body: "We deliver and set the buffet for you. Minimum 48 hours' notice, planned around availability. Setup pricing depends on the size, the location, and the service level you need.",
   },
@@ -177,5 +177,5 @@ export const EVENT_TYPES = [
 export const SERVICE_TYPES = [
   "Pickup",
   "Delivery only",
-  "Delivery + buffet setup (60+ guests)",
+  "Delivery + buffet setup (50+ guests)",
 ] as const;

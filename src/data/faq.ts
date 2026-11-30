@@ -16,7 +16,7 @@ export function getFaq(open: boolean): FaqEntry[] {
   open
     ? {
         q: "When is Limra open?",
-        a: "Wednesday through Monday, 11 am to 9 pm. We\u2019re closed on Tuesdays. Holiday hours may differ.",
+        a: "Monday and Wednesday through Saturday, 11 am to 9 pm; Sunday, 10 am to 9 pm. We\u2019re closed on Tuesdays. Holiday hours may differ.",
       }
     : {
         q: "When does Limra open?",
@@ -44,7 +44,7 @@ export function getFaq(open: boolean): FaqEntry[] {
   },
   {
     q: "Do you cater?",
-    a: "Yes. 100% halal catering for 10 to 200+ guests, across Holly Springs, Apex, Cary, Fuquay-Varina, Raleigh, Durham and the Triangle. Pickup and delivery, with full buffet setup for 60 or more. Request a quote on the Catering page.",
+    a: "Yes. 100% halal catering for 10 to 200+ guests, across Holly Springs, Apex, Cary, Fuquay-Varina, Raleigh, Durham and the Triangle. Pickup and delivery, with full buffet setup for 50 or more. Request a quote on the Catering page.",
   },
   {
     q: "Can I order online, or get delivery?",
