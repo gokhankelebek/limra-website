@@ -92,7 +92,7 @@ const RESTAURANT_SCHEMA = {
     `${SITE_URL}/chefs-photo.jpg`,
     `${SITE_URL}/opengraph-image`,
   ],
-  servesCuisine: ["Mediterranean", "Turkish"],
+  servesCuisine: ["Mediterranean", "Turkish", "Desserts"],
   slogan: "A modern Mediterranean table, named for an ancient city.",
   acceptsReservations: "False",
   hasMenu: `${SITE_URL}/menu`,

@@ -15,6 +15,7 @@ const COLS = [
     title: "Explore",
     links: [
       { label: "Menu", href: "/menu" },
+      { label: "Desserts", href: "/desserts" },
       { label: "Our story", href: "/story" },
       { label: "Catering", href: "/catering" },
       { label: "Gallery", href: "/gallery" },
