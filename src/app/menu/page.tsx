@@ -501,6 +501,12 @@ function CounterSection({ category }: { category: MenuCategory }) {
             <p className={`mx-auto max-w-lg font-body text-sm font-light italic leading-relaxed ${tone.foot}`}>
               N contains nuts. Please tell us about any allergy before you order.
             </p>
+            <Link
+              href="/desserts"
+              className="label mt-6 inline-block font-roman uppercase text-terracotta underline-offset-4 hover:underline"
+            >
+              More about Chef Elif&apos;s desserts
+            </Link>
           </Reveal>
         )}
       </div>

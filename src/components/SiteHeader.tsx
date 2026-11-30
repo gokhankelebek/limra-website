@@ -6,6 +6,7 @@ import { ORDER_URL } from "@/data/contact";
 
 const NAV = [
   { label: "Menu", href: "/menu" },
+  { label: "Desserts", href: "/desserts" },
   { label: "Story", href: "/story" },
   { label: "Catering", href: "/catering" },
   { label: "Gallery", href: "/gallery" },

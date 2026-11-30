@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/menu`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/desserts`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     ...allDishes.map((dish) => ({
       url: `${SITE_URL}/menu/${dish.slug}`,
       lastModified: now,
