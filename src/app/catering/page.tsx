@@ -61,7 +61,7 @@ const STEPS = [
   },
   {
     h: "We shape the menu",
-    p: "By the pound and by the tray, to fit the room.",
+    p: "By the half pound and by the tray, to fit the room.",
     tag: "Delivery",
   },
   {
@@ -232,7 +232,7 @@ export default function CateringPage() {
               The catering table
             </p>
             <h2 className="mt-5 font-display text-4xl font-medium text-olive lg:text-5xl">
-              By the pound, by the tray.
+              By the half pound, by the tray.
             </h2>
             <p className="mx-auto mt-5 max-w-lg font-body text-base font-light italic leading-relaxed text-ink/55">
               Trays serve ten unless noted. Build a spread from any section.

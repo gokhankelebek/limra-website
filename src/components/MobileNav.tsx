@@ -10,11 +10,12 @@ const LINKS = [
   { label: "Desserts", href: "/desserts" },
   { label: "Story", href: "/story" },
   { label: "Catering", href: "/catering" },
+  { label: "Events", href: "/events" },
   { label: "Gallery", href: "/gallery" },
   { label: "Visit", href: "/visit" },
 ];
 
-const NUMERALS = ["I", "II", "III", "IV", "V", "VI"];
+const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII"];
 
 /**
  * Phone navigation — a full-screen olive overlay in the brand's ceremonial

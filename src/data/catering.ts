@@ -6,7 +6,7 @@ export type CateringItem = {
   name: string;
   /** how the price is expressed on the sheet, e.g. "$40", "$22.99", "TBD" */
   price: string;
-  /** the serving note, e.g. "Serves 10", "per lb", "10 pcs" */
+  /** the serving note, e.g. "Serves 10", "per ½ lb", "10 pcs" */
   yield?: string;
 };
 
@@ -23,13 +23,14 @@ export type CateringSection = {
 export const CATERING_MENU: CateringSection[] = [
   {
     id: "by-the-pound",
-    title: "By the Pound",
-    note: "Carved from the vertical spit, priced by the pound.",
+    title: "By the Half Pound",
+    note: "Carved from the vertical spit, sold by the half pound at the same prices as online ordering.",
     lead: "Minimum 2 hours' notice",
     items: [
-      { name: "Beef gyro / döner", price: "$22.99", yield: "per lb" },
-      { name: "Chicken gyro / döner", price: "$18.99", yield: "per lb" },
-      { name: "Tantuni, slow-cooked beef", price: "$21.99", yield: "per lb" },
+      // Same as Toast's "Protein Sold by Half Pound" (checked 2026-12-09).
+      { name: "Beef gyro / döner", price: "$13.99", yield: "per ½ lb" },
+      { name: "Chicken gyro / döner", price: "$10.99", yield: "per ½ lb" },
+      { name: "Tantuni, slow-cooked beef", price: "$12.99", yield: "per ½ lb" },
     ],
   },
   {
@@ -146,7 +147,7 @@ export const CATERING_TIERS = [
   {
     range: "10 – 49 guests",
     title: "Order & pick up",
-    body: "Catering trays and proteins by the pound. Pickup, or standard delivery where available.",
+    body: "Catering trays and proteins by the half pound. Pickup, or standard delivery where available.",
   },
   {
     range: "50 – 200+ guests",
