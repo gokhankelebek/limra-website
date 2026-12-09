@@ -18,6 +18,7 @@ const COLS = [
       { label: "Desserts", href: "/desserts" },
       { label: "Our story", href: "/story" },
       { label: "Catering", href: "/catering" },
+      { label: "Events", href: "/events" },
       { label: "Gallery", href: "/gallery" },
     ],
   },
