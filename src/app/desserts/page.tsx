@@ -17,8 +17,7 @@ import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute:
-      "Desserts, Baklava & Pastries in Holly Springs, NC · Limra",
+    absolute: "Desserts, Baklava & Pastries in Holly Springs, NC · Limra",
   },
   description:
     "Fresh baklava, kadayıf, Turkish and classic desserts from Chef Elif's pastry case, made every day in Holly Springs, NC. Pair them with Turkish coffee or an espresso, dine in or take a box home.",
@@ -37,7 +36,7 @@ const coffeeBar = menu.find((c) => c.id === "espresso-counter");
 const dessertGroups = theCase?.counterGroups ?? [];
 // Hot and iced espresso only — the soft-drink lists stay on the menu.
 const coffeeGroups = (coffeeBar?.counterGroups ?? []).filter((g) =>
-  /espresso/i.test(g.title)
+  /espresso/i.test(g.title),
 );
 
 const GROUP_INTRO: Record<string, { heading: string; line: string }> = {
@@ -50,6 +49,42 @@ const GROUP_INTRO: Record<string, { heading: string; line: string }> = {
     line: "Cheesecakes, tiramisu and the rest of the case, baked in house.",
   },
 };
+
+// Photos from Limra's own shoot (Dec 2026). Hashes bust the image cache.
+const CASE_PHOTOS = [
+  {
+    src: "/desserts/baklava-case.jpg?v=ffe09bbd",
+    alt: "A tray of pistachio baklava lifted out of Limra's pastry case",
+  },
+  {
+    src: "/desserts/lotus-cheesecake.jpg?v=11bb82bf",
+    alt: "A slice of Lotus cheesecake with a cookie-crumb top on a white plate",
+  },
+  {
+    src: "/desserts/orange-tarts.jpg?v=5042189b",
+    alt: "Two small tarts glazed with candied orange and topped with a blueberry",
+  },
+  {
+    src: "/desserts/acibadem.jpg?v=15fab8a1",
+    alt: "Acıbadem almond cookies, crackled on top, on a Limra plate",
+  },
+  {
+    src: "/desserts/cinnamon-rolls.jpg?v=5a7d7558",
+    alt: "Three glazed cinnamon rolls next to a cup of coffee",
+  },
+  {
+    src: "/desserts/cheesecake-latte.jpg?v=c7a4b53e",
+    alt: "A slice of cheesecake with a golden glaze beside a latte in a glass cup",
+  },
+  {
+    src: "/desserts/brownie-latte.jpg?v=6326ddb1",
+    alt: "A wedge of chocolate cake topped with hazelnuts beside a latte",
+  },
+  {
+    src: "/desserts/ny-cookies.jpg?v=5e2a19d3",
+    alt: "Stacked New York cookies, one broken open to show a soft center",
+  },
+] as const;
 
 const money = (n: number) => n.toFixed(2);
 
@@ -115,7 +150,9 @@ function PriceLine({
 }) {
   const dark = tone === "dark";
   return (
-    <li className={`border-b py-4 ${dark ? "border-cream/15" : "border-ink/10"}`}>
+    <li
+      className={`border-b py-4 ${dark ? "border-cream/15" : "border-ink/10"}`}
+    >
       <div className="flex items-baseline gap-3">
         <span
           className={`font-display text-xl leading-tight ${dark ? "text-cream" : "text-ink"}`}
@@ -164,38 +201,55 @@ export default function DessertsPage() {
       <SiteHeader />
       <main id="main" className="flex-1 bg-cream">
         {/* Masthead */}
-        <header className="mx-auto max-w-6xl px-6 pb-16 pt-32 lg:pt-36">
-          <Reveal delay="delay-1">
-            <p className="eyebrow-lg font-roman uppercase text-terracotta">
-              The pastry case · Holly Springs
-            </p>
-          </Reveal>
-          <Reveal animation="anim-rise-lg" delay="delay-2">
-            <h1 className="mt-4 max-w-4xl font-display text-6xl font-medium leading-[0.95] text-olive sm:text-7xl lg:text-8xl">
-              Desserts, made fresh every day
-            </h1>
-          </Reveal>
-          <Reveal delay="delay-3">
-            <p className="mt-8 max-w-2xl font-body text-lg font-light leading-relaxed text-ink/70">
-              {`${count} desserts in Chef Elif's case: `}baklava and kadayıf
-              next to cheesecakes, tiramisu and Dubai tarts. The case is
-              filled every morning and changes through the day, so there is
-              always something new to try.
-            </p>
-          </Reveal>
-          <Reveal delay="delay-4" className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center">
-            <Link
-              href={ORDER_URL}
-              className="label rounded-[2px] bg-terracotta px-10 py-4 text-center font-roman uppercase text-cream transition-colors hover:bg-terracotta-deep"
+        <header className="mx-auto grid max-w-6xl items-end gap-12 px-6 pb-16 pt-32 lg:grid-cols-[1.4fr_1fr] lg:pt-36">
+          <div>
+            <Reveal delay="delay-1">
+              <p className="eyebrow-lg font-roman uppercase text-terracotta">
+                The pastry case · Holly Springs
+              </p>
+            </Reveal>
+            <Reveal animation="anim-rise-lg" delay="delay-2">
+              <h1 className="mt-4 max-w-4xl font-display text-6xl font-medium leading-[0.95] text-olive sm:text-7xl lg:text-8xl">
+                Desserts, made fresh every day
+              </h1>
+            </Reveal>
+            <Reveal delay="delay-3">
+              <p className="mt-8 max-w-2xl font-body text-lg font-light leading-relaxed text-ink/70">
+                {`${count} desserts in Chef Elif's case: `}baklava and kadayıf
+                next to cheesecakes, tiramisu and Dubai tarts. The case is
+                filled every morning and changes through the day, so there is
+                always something new to try.
+              </p>
+            </Reveal>
+            <Reveal
+              delay="delay-4"
+              className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center"
             >
-              Order desserts online
-            </Link>
-            <a
-              href="#coffee"
-              className="label font-roman uppercase text-olive/70 underline-offset-4 transition-colors hover:text-olive hover:underline"
-            >
-              Coffee to go with it
-            </a>
+              <Link
+                href={ORDER_URL}
+                className="label rounded-[2px] bg-terracotta px-10 py-4 text-center font-roman uppercase text-cream transition-colors hover:bg-terracotta-deep"
+              >
+                Order desserts online
+              </Link>
+              <a
+                href="#coffee"
+                className="label font-roman uppercase text-olive/70 underline-offset-4 transition-colors hover:text-olive hover:underline"
+              >
+                Coffee to go with it
+              </a>
+            </Reveal>
+          </div>
+          <Reveal animation="anim-fade" delay="delay-3">
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2px] border border-olive/20">
+              <Image
+                src="/desserts/chef-baklava.jpg?v=db290dbd"
+                alt="A Limra pastry chef sliding a fresh tray of baklava into the case"
+                fill
+                priority
+                sizes="(min-width: 1024px) 24rem, 90vw"
+                className="object-cover"
+              />
+            </div>
           </Reveal>
         </header>
 
@@ -222,10 +276,10 @@ export default function DessertsPage() {
               </h2>
               <div className="mt-6 space-y-4 font-body text-lg font-light leading-relaxed text-ink/70">
                 <p>
-                  Before Limra, Elif ran Elif&apos;s Vanilla Cakery, baking
-                  for weddings and celebrations. Here the pastry counter is
-                  hers: syrup-soaked baklava cut by hand, kadayıf baked crisp,
-                  and cakes you would order for a party, by the slice.
+                  Before Limra, Elif ran Elif&apos;s Vanilla Cakery, baking for
+                  weddings and celebrations. Here the pastry counter is hers:
+                  syrup-soaked baklava cut by hand, kadayıf baked crisp, and
+                  cakes you would order for a party, by the slice.
                 </p>
                 <p>
                   Nothing in the case is the same all week. Ask at the counter
@@ -236,13 +290,46 @@ export default function DessertsPage() {
           </div>
         </section>
 
+        {/* Out of the case: photos */}
+        <section
+          aria-label="Desserts from the case"
+          className="bg-cream px-6 pt-24 lg:pt-28"
+        >
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
+            {CASE_PHOTOS.map((photo, i) => (
+              <Reveal
+                key={photo.src}
+                animation="anim-fade"
+                delay={
+                  (["delay-1", "delay-2", "delay-3", "delay-4"] as const)[i % 4]
+                }
+              >
+                <div className="group overflow-hidden rounded-[2px] border border-olive/20">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={1080}
+                    height={1350}
+                    sizes="(min-width: 1024px) 270px, 45vw"
+                    className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
         {/* The case */}
         <section id="the-case" className="scroll-mt-12 bg-cream py-24 lg:py-28">
           <div className="mx-auto grid max-w-6xl gap-16 px-6 lg:grid-cols-2 lg:gap-20">
             {dessertGroups.map((group, gi) => {
               const intro = GROUP_INTRO[group.title];
               return (
-                <Reveal key={group.title} animation="anim-fade" delay={gi ? "delay-2" : "delay-1"}>
+                <Reveal
+                  key={group.title}
+                  animation="anim-fade"
+                  delay={gi ? "delay-2" : "delay-1"}
+                >
                   <p className="eyebrow-lg font-roman uppercase text-terracotta">
                     {group.title}
                   </p>
@@ -266,8 +353,7 @@ export default function DessertsPage() {
           <Reveal className="mx-auto mt-14 max-w-xl px-6 text-center">
             <p className="font-body text-sm font-light italic leading-relaxed text-ink/50">
               {theCase?.footnote} N contains nuts. Everything is made in a
-              shared kitchen; please tell us about any allergy before you
-              order.
+              shared kitchen; please tell us about any allergy before you order.
             </p>
           </Reveal>
         </section>
@@ -286,14 +372,30 @@ export default function DessertsPage() {
                 Never one without the other
               </h2>
               <p className="mx-auto mt-5 max-w-2xl font-body text-lg font-light leading-relaxed text-cream/70">
-                At a Turkish table, dessert comes with something hot to
-                drink, and now that includes Turkish coffee. Sit down with a
-                slice and a cup, or take a box of baklava and a latte to go.
+                At a Turkish table, dessert comes with something hot to drink,
+                and now that includes Turkish coffee. Sit down with a slice and
+                a cup, or take a box of baklava and a latte to go.
               </p>
+            </Reveal>
+            <Reveal animation="anim-fade" className="mx-auto mt-12 max-w-xs">
+              <div className="overflow-hidden rounded-[2px] border border-cream/20">
+                <Image
+                  src="/desserts/turkish-coffee.jpg?v=3b484e24"
+                  alt="Turkish coffee in a blue patterned cup and saucer, with a small sweet on the side"
+                  width={1080}
+                  height={1350}
+                  sizes="20rem"
+                  className="aspect-[4/5] w-full object-cover"
+                />
+              </div>
             </Reveal>
             <div className="mt-14 grid gap-12 sm:grid-cols-2">
               {coffeeGroups.map((group, gi) => (
-                <Reveal key={group.title} animation="anim-fade" delay={gi ? "delay-2" : "delay-1"}>
+                <Reveal
+                  key={group.title}
+                  animation="anim-fade"
+                  delay={gi ? "delay-2" : "delay-1"}
+                >
                   <h3 className="eyebrow-lg font-roman uppercase text-terracotta-soft">
                     {group.title}
                   </h3>
