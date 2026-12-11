@@ -57,9 +57,9 @@ export const ORDER_URL =
 
 export const SERVICE_LINE = "Dine-in · Takeout · Delivery";
 
-// Catering inbox (Google Workspace). The /catering form still files every
-// inquiry in the Google Sheet; this is for guests who would rather write.
-export const CATERING_EMAIL = "catering@limramedi.com";
+// Catering and events inbox. The owners asked (Dec 2026) for catering and
+// event inquiries to go to the main inbox, info@limramedi.com.
+export const CATERING_EMAIL = CONTACT.email;
 export const CATERING_EMAIL_HREF = `mailto:${CATERING_EMAIL}`;
 
 // From limramedi.com — used in the footer and Restaurant schema sameAs.

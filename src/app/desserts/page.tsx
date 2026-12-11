@@ -84,6 +84,14 @@ const CASE_PHOTOS = [
     src: "/desserts/ny-cookies.jpg?v=5e2a19d3",
     alt: "Stacked New York cookies, one broken open to show a soft center",
   },
+  {
+    src: "/desserts/tas-kadayif.jpg?v=30fbdf5b",
+    alt: "Taş kadayıf, golden fried half-moon pastries, on a Limra plate",
+  },
+  {
+    src: "/desserts/kalburabasti.jpg?v=0d86536e",
+    alt: "Kalburabastı, ridged syrup-soaked pastries filled with walnuts",
+  },
 ] as const;
 
 const money = (n: number) => n.toFixed(2);
@@ -243,7 +251,7 @@ export default function DessertsPage() {
             <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2px] border border-olive/20">
               <Image
                 src="/desserts/chef-baklava.jpg?v=db290dbd"
-                alt="A Limra pastry chef sliding a fresh tray of baklava into the case"
+                alt="Chef Elif sliding a fresh tray of baklava into Limra's pastry case"
                 fill
                 priority
                 sizes="(min-width: 1024px) 24rem, 90vw"
@@ -295,13 +303,13 @@ export default function DessertsPage() {
           aria-label="Desserts from the case"
           className="bg-cream px-6 pt-24 lg:pt-28"
         >
-          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 sm:grid-cols-5 lg:gap-5">
             {CASE_PHOTOS.map((photo, i) => (
               <Reveal
                 key={photo.src}
                 animation="anim-fade"
                 delay={
-                  (["delay-1", "delay-2", "delay-3", "delay-4"] as const)[i % 4]
+                  (["delay-1", "delay-2", "delay-3", "delay-4", "delay-5"] as const)[i % 5]
                 }
               >
                 <div className="group overflow-hidden rounded-[2px] border border-olive/20">
@@ -310,7 +318,7 @@ export default function DessertsPage() {
                     alt={photo.alt}
                     width={1080}
                     height={1350}
-                    sizes="(min-width: 1024px) 270px, 45vw"
+                    sizes="(min-width: 1024px) 220px, (min-width: 640px) 20vw, 45vw"
                     className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
                   />
                 </div>
