@@ -139,7 +139,7 @@ export const menu: MenuCategory[] = [
         description:
           "Beef döner over butter-toasted bread with plain yogurt, finished with our warm tomato sauce.",
         price: 19.99,
-        image: "/menu/iskender-platter.jpg?v=04d6950a",
+        image: "/menu/iskender-platter.jpg?v=002ede8d",
         allergens: ["Wheat","Milk"],
         imageAlt:
           "İskender Platter, sliced beef döner over butter-toasted bread with plain yogurt and warm tomato sauce",
@@ -295,12 +295,12 @@ export const menu: MenuCategory[] = [
           "Eight-inch baguette with lettuce, tomato, pickles, and sumac onions. Your choice of protein and sauce.",
         price: 11.99,
         proteins: PLATE_PROTEINS,
-        image: "/menu/angora-sandwich.jpg?v=2794591f",
+        image: "/menu/angora-sandwich.jpg?v=5eb53412",
         sauces: SIGNATURE_SAUCES,
         allergens: ["Wheat (baguette)"],
         addFries: true,
         imageAlt:
-          "Angora Sandwich, eight-inch baguette with lettuce, tomato, pickles, and sumac onions",
+          "Angora Sandwich, eight-inch baguette filled with döner, lettuce, tomato and sumac onions, with fries and pickles on the side",
       },
     ],
   },
