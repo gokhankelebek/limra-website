@@ -6,7 +6,12 @@ import Medallion from "@/components/Medallion";
 import Reveal from "@/components/Reveal";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { CONTACT, DIRECTIONS_URL, ORDER_URL } from "@/data/contact";
+import {
+  CONTACT,
+  DIRECTIONS_URL,
+  MARKETING_SIGNUP_URL,
+  ORDER_URL,
+} from "@/data/contact";
 import { menu, type CounterItem } from "@/data/menu";
 import { SITE_URL } from "@/lib/site";
 
@@ -458,6 +463,31 @@ export default function DessertsPage() {
               ))}
             </dl>
           </div>
+        </section>
+
+        {/* Email list (Toast) */}
+        <section className="border-t border-olive/15 bg-cream px-6 py-16 text-center">
+          <Reveal className="mx-auto max-w-xl">
+            <p className="eyebrow-lg font-roman uppercase text-terracotta">
+              Hear it first
+            </p>
+            <h2 className="mt-4 font-display text-3xl leading-tight text-olive lg:text-4xl">
+              New desserts and specials, by email
+            </h2>
+            <p className="mx-auto mt-4 max-w-md font-body text-base font-light leading-relaxed text-ink/65">
+              Join our list for the occasional note from Limra: what&apos;s new
+              in the case, weekly specials and what&apos;s happening at the
+              table.
+            </p>
+            <a
+              href={MARKETING_SIGNUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label mt-8 inline-block rounded-[2px] border border-olive/40 px-10 py-4 font-roman uppercase text-olive transition-colors hover:border-olive hover:bg-olive hover:text-cream"
+            >
+              Join the Limra list
+            </a>
+          </Reveal>
         </section>
 
         {/* Closing */}
