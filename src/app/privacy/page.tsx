@@ -13,10 +13,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const EFFECTIVE = "October 19, 2026";
+const EFFECTIVE = "December 11, 2026";
 
 // Plain-English policy. Keep each section honest to what the code does:
-// NotifyForm (email list), /api/catering (emailed via Resend to the
+// NotifyForm (link to the Toast email sign-up page), /api/catering (emailed via Resend to the
 // restaurant's Google Workspace inbox), /api/ask (Anthropic),
 // /go (scan log), IntroContext (sessionStorage), Visit page (Maps embed),
 // MetaPixel (Meta Pixel, PageView only).
@@ -25,8 +25,8 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "The short version",
     body: (
       <p>
-        This website collects very little. If you sign up for opening updates,
-        we keep your email address. If you send a catering inquiry, it is
+        This website collects very little. If you join our email list, it is
+        kept in Toast, our ordering system. If you send a catering inquiry, it is
         recorded for the restaurant to answer. If you ask our menu concierge a question,
         the words you type are sent to the service that answers them. Our
         hosting provider records ordinary technical data, as every
@@ -41,11 +41,12 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          <strong>Opening updates.</strong>{" "}When you join the updates list, we
-          collect your email address so we can write to you when the doors
-          open and, now and then, about what is happening at Limra. Nothing
-          else is required. Every email we send includes a one-click
-          unsubscribe.
+          <strong>Email updates.</strong>{" "}Our email list is kept in Toast, the
+          system we use for ordering. The &ldquo;Join the list&rdquo; button
+          on this site opens Toast&apos;s sign-up page; this website does not
+          collect your address itself. We use the list to write, now and
+          then, about what is happening at Limra, and every email includes a
+          one-click unsubscribe.
         </p>
         <p>
           <strong>Catering inquiries.</strong>{" "}The catering form asks for your
@@ -130,8 +131,8 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
         </p>
         <ul>
           <li>
-            <strong>Email list provider</strong>: stores the addresses on the
-            opening-updates list and sends our emails.
+            <strong>Toast</strong>: runs online ordering, stores the
+            addresses on our email list, and sends our emails.
           </li>
           <li>
             <strong>Resend</strong>: delivers catering inquiries to our inbox
@@ -169,7 +170,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "Your choices",
     body: (
       <p>
-        You can unsubscribe from opening updates at any time using the link in
+        You can unsubscribe from our emails at any time using the link in
         any email, or by asking us. You can ask what information we hold about
         you, ask us to correct it, or ask us to delete it, and we will do so
         unless we are required to keep it. For the Meta Pixel, use your

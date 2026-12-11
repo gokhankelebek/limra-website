@@ -55,6 +55,11 @@ export function getHoursSummary(open: boolean = isOpen()): string {
 export const ORDER_URL =
   "https://order.toasttab.com/online/limra-mediterranean-restaurant";
 
+// Toast's email-marketing sign-up page (Marketing → Subscriber Management →
+// Marketing signup link). Sign-ups join the list the owners email from.
+export const MARKETING_SIGNUP_URL =
+  "https://www.toasttab.com/limra-mediterranean-restaurant/marketing-signup";
+
 export const SERVICE_LINE = "Dine-in · Takeout · Delivery";
 
 // Catering and events inbox. The owners asked (Dec 2026) for catering and
