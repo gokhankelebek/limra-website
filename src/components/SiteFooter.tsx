@@ -7,6 +7,7 @@ import {
   CONTACT,
   DIRECTIONS_URL,
   getHoursSummary,
+  MARKETING_SIGNUP_URL,
   SOCIALS,
 } from "@/data/contact";
 
@@ -47,6 +48,14 @@ export default function SiteFooter() {
             <p className="mt-5 max-w-xs font-body text-base font-light leading-relaxed text-ink/70">
               A modern Mediterranean table, named for an ancient city.
             </p>
+            <a
+              href={MARKETING_SIGNUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label mt-6 inline-block rounded-[2px] border border-olive/40 px-6 py-3 font-roman uppercase text-olive transition-colors hover:border-olive hover:bg-olive hover:text-cream"
+            >
+              Join the Limra list
+            </a>
           </div>
 
           {COLS.map((col) => (
