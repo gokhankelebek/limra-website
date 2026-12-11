@@ -1,5 +1,5 @@
 // Catering inquiry endpoint. Each inquiry is emailed through Resend to
-// catering@limramedi.com, laid out so the request reads at one look
+// the catering inbox (CATERING_EMAIL, info@limramedi.com), laid out so the request reads at one look
 // (src/lib/catering-email.ts); Reply goes straight to the guest, and the guest
 // gets a confirmation with a copy of what they sent. Needs RESEND_API_KEY in
 // Vercel and limramedi.com verified in Resend. Optional overrides:
