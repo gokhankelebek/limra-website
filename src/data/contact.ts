@@ -6,7 +6,7 @@ export const CONTACT = {
   streetAddress: "3109 McChesney Hill Loop",
   locality: "Holly Springs",
   region: "NC",
-  postalCode: "27539",
+  postalCode: "27540",
   phoneDisplay: "(919) 446-6060",
   phoneHref: "tel:+19194466060",
   // schema.org telephone (Restaurant / FoodEstablishment JSON-LD)

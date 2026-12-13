@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     absolute: "Visit Limra · Mediterranean Restaurant in Holly Springs, NC",
   },
   description:
-    "Find Limra at 3109 McChesney Hill Loop, Holly Springs, NC 27539. Directions, hours, and contact. Counter service, no reservations needed.",
+    "Find Limra at 3109 McChesney Hill Loop, Holly Springs, NC 27540. Directions, hours, and contact. Counter service, no reservations needed.",
   alternates: { canonical: "/visit" },
 };
 
