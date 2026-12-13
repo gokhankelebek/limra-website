@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const EFFECTIVE = "December 11, 2026";
+const EFFECTIVE = "December 13, 2026";
 
 // Plain-English policy. Keep each section honest to what the code does:
 // NotifyForm (link to the Toast email sign-up page), /api/catering (emailed via Resend to the
@@ -153,6 +153,13 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
           <li>
             <strong>Google Maps</strong>: powers the embedded map on the Visit
             page.
+          </li>
+          <li>
+            <strong>Google Analytics, Google Tag Manager and Google Ads</strong>:
+            receive page views and clicks on call, directions and order links,
+            with standard browser details and cookies Google sets, so we can
+            measure visits and our Google ads. Nothing you type into our forms
+            is sent to them.
           </li>
           <li>
             <strong>Meta</strong>: receives page views through the Meta Pixel,

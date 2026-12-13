@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Marcellus, Spectral } from "next/font/google";
 import Script from "next/script";
 import AskLimra from "@/components/AskLimra";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import GoogleTagManager from "@/components/GoogleTagManager";
 import JsonLd from "@/components/JsonLd";
 import MetaPixel from "@/components/MetaPixel";
 import { SITE_URL } from "@/lib/site";
@@ -104,7 +105,7 @@ const RESTAURANT_SCHEMA = {
     streetAddress: "3109 McChesney Hill Loop",
     addressLocality: "Holly Springs",
     addressRegion: "NC",
-    postalCode: "27539",
+    postalCode: "27540",
     addressCountry: "US",
   },
   geo: { "@type": "GeoCoordinates", ...GEO },
@@ -153,6 +154,7 @@ export default function RootLayout({
         {/* Production builds only, so local development never pollutes the pixel. */}
         {process.env.NODE_ENV === "production" && <MetaPixel />}
         {process.env.NODE_ENV === "production" && <GoogleAnalytics />}
+        {process.env.NODE_ENV === "production" && <GoogleTagManager />}
       </body>
     </html>
   );
